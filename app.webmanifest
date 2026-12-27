@@ -1,0 +1,30 @@
+{
+  "name": "Корни · Семейный архив",
+  "short_name": "Корни",
+  "id": "./",
+  "lang": "ru",
+  "description": "Семейное древо, истории и документы",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#121512",
+  "background_color": "#121512",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
