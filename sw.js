@@ -1,4 +1,4 @@
-const CACHE='korni-mobile-3';
+const CACHE='korni-mobile-4';
 const ASSETS=['./','index.html','app.webmanifest','app.js','style.css','grove.svg','icon.svg','apple.png','icon192.png','icon512.png','mask.png','cyrillic.woff2','latin.woff2','archive.bin'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
