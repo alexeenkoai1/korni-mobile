@@ -58,7 +58,7 @@ function cover(){
  return '<section class="entrance"><div class="scene"></div><div class="welcome"><span class="eyebrow">'+I('lock',17)+' Личный доступ</span><h1>Семейный<br>архив</h1><p>Древо семьи, воспоминания и документы. Откройте личную ссылку или введите ключ.</p><div class="buttons">'+button('access',I('key',21)+'Открыть архив','primary')+button('example','Посмотреть пример'+I('arrow',19),'plain')+'</div></div></section><div class="coverlinks">'+button('install',I('install')+'Как установить','plain')+button('privacy',I('info',21)+'О доступе','plain')+'</div>';
 }
 function home(){
- return '<div class="dashboard"><div class="left"><section class="hero"><div class="scene"></div><div class="herotext"><span>'+I('pin',17)+esc(data.place)+'</span><h1>4 поколения</h1><p>'+esc(data.count)+'</p>'+button('go:tree','Открыть древо'+I('arrow',19),'primary dark')+'</div></section>'+
+ return '<div class="dashboard"><div class="left"><section class="hero"><div class="scene"></div><div class="herotext"><span>'+I('pin',17)+esc(data.place)+'</span><h1>'+esc(data.generations||'4 поколения')+'</h1><p>'+esc(data.count)+'</p>'+button('go:tree','Открыть древо'+I('arrow',19),'primary dark')+'</div></section>'+
  '<div class="section-title"><h2>Ветви семьи</h2>'+button('people','Все люди'+I('right',17),'text-link')+'</div><div class="group">'+data.branches.map((b,i)=>row('branch:'+i,botanical(i),b[0],b[1])).join('')+'</div></div>'+
  '<div class="rightcol"><div class="section-title"><h2>Семейная история</h2></div>'+button('story','<span class="storypic">'+(sample()?'<span class="example-art">'+sprig+'</span>':'<img src="'+data.media[0].src+'" alt="Снимок из семейной публикации">')+'</span><span class="storytext"><small>'+esc(data.story.when)+'</small><strong>'+esc(data.story.title)+'</strong><span>'+esc(data.story.lead)+'</span><b>Читать историю '+I('arrow',18)+'</b></span>','story-card')+'</div></div>';
 }
@@ -73,9 +73,10 @@ function personNode(id){
 function tree(){
  const m=mode==='mother', p=m?['p04','p05']:['p08','p09'],p2=m?'p02':'father';
  return '<div class="section-title big"><h1>Древо семьи</h1>'+button('people',I('person',19)+'Все люди','text-link')+'</div><div class="seg">'+selected('side','mother','По маме',mode)+selected('side','father','По папе',mode)+'</div><div class="treeboard">'+
+ (m&&data.elders?'<div class="pair">'+data.elders.map(personNode).join('')+'</div><div class="fork offset" style="transform:scaleX(-1)"></div>':'')+
  (m?'<div class="pair">'+personNode('p06')+personNode('p07')+'</div><div class="fork offset"></div>':'')+
  '<div class="pair">'+personNode(p[0])+personNode(p[1])+'</div><div class="fork"></div><div class="single">'+personNode(p2)+'</div><div class="trunk"></div><div class="single">'+personNode('me')+'</div></div>'+
- (m?'<div class="group related">'+personRow('sister','Боковая ветвь · дочь прадеда')+'</div>':'<div class="tip">'+I('info',22)+'<p>'+esc(data.fatherNote)+'</p></div>')+
+ (m?'<div class="group related">'+personRow('sister','Сестра бабушки')+(data.collateral||[]).map(k=>personRow(k)).join('')+'</div>':'<div class="tip">'+I('info',22)+'<p>'+esc(data.fatherNote)+'</p></div>')+
  '<p class="helper">Коснитесь имени, чтобы увидеть связи и источники.</p>';
 }
 function archive(){
