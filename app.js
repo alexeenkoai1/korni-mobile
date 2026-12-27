@@ -138,7 +138,7 @@ function detail(act,key){
  }else if(act==='media'){
   let a=data.media[key],len=data.media.length; title=a.title;
   if(sample()){body=paras(a.note)}
-  else{kind='viewer';body='<div class="photo-frame"><img src="'+a.src+'" alt="'+esc(a.title)+'" id="photo"></div><div class="bar">'+icon('prev','back','Предыдущий материал')+'<span>'+(Number(key)+1)+' / '+len+'</span>'+icon('next','right','Следующий материал')+'<span class="spacer"></span>'+icon('minus','minus','Уменьшить')+icon('plus','plus','Увеличить')+'<a class="icon" aria-label="Скачать оригинал" title="Скачать оригинал" href="'+a.src+'" download="'+esc(a.file)+'">'+I('download')+'</a></div>'+(a.type==='doc'?button('locate',I('search',19)+'Показать нужную строку','locate'):'')+paras(a.note)+sources([a.ref]);}
+  else{kind='viewer';body='<div class="photo-frame"><img src="'+a.src+'" alt="'+esc(a.title)+'" id="photo"></div><div class="bar">'+icon('prev','back','Предыдущий материал')+'<span>'+(Number(key)+1)+' / '+len+'</span>'+icon('next','right','Следующий материал')+'<span class="spacer"></span>'+icon('minus','minus','Уменьшить')+icon('plus','plus','Увеличить')+'<a class="icon" aria-label="Скачать оригинал" title="Скачать оригинал" href="'+a.src+'" download="'+esc(a.file)+'">'+I('download')+'</a></div>'+((a.focus||[2,3].includes(Number(key)))?button('locate',I('search',19)+'Показать нужную строку','locate'):'')+paras(a.note)+sources([a.ref]);}
  }
  return {title,body,pre,tail,kind}
 }
@@ -279,10 +279,11 @@ async function run(path){
  case 'locate':{
    const i=Number(stack.at(-1).path.split(':')[1]);
    const ph=$('#photo'),fr=$('.photo-frame');
+   const [focusX,focusY]=data.media[i].focus||(i===2?[.37,.557]:[.23,.311]);
    zoom((fr.clientWidth<540?3:2)-viewerZoom);
    const ratio=Math.min(ph.clientWidth/ph.naturalWidth,ph.clientHeight/ph.naturalHeight);
-   fr.scrollLeft=(ph.clientWidth-ph.naturalWidth*ratio)/2+ph.naturalWidth*ratio*(i===2 ? .37 : .23)-fr.clientWidth/2;
-   fr.scrollTop=(ph.clientHeight-ph.naturalHeight*ratio)/2+ph.naturalHeight*ratio*(i===2 ? .557 : .311)-fr.clientHeight/2;
+   fr.scrollLeft=(ph.clientWidth-ph.naturalWidth*ratio)/2+ph.naturalWidth*ratio*focusX-fr.clientWidth/2;
+   fr.scrollTop=(ph.clientHeight-ph.naturalHeight*ratio)/2+ph.naturalHeight*ratio*focusY-fr.clientHeight/2;
    break;
  }
  case 'prev':step(-1);break;
